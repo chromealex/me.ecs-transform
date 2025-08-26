@@ -15,7 +15,7 @@ namespace ME.ECS.Transform {
 
                 var nodes = from.Read<ME.ECS.Transform.Nodes>();
                 if (nodes.items.isCreated == true) {
-                    var e = nodes.items.GetEnumerator(in Worlds.current.GetState().allocator);
+                    var e = nodes.items.GetEnumerator(Worlds.current.GetState());
                     while (e.MoveNext() == true) {
                         var newChild = new Entity(EntityFlag.None);
                         newChild.CopyFrom(e.Current);

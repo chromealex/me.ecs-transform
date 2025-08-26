@@ -34,6 +34,7 @@ namespace ME.ECS {
                 while (e.MoveNext() == true) {
                     e.Current.Remove<Container>();
                     e.Current.Destroy();
+                    e.SetAllocator(in allocator);
                 }
                 e.Dispose();
                 nodes.items.Dispose(ref allocator);
@@ -56,6 +57,7 @@ namespace ME.ECS {
                     world.IncrementEntityVersion(in item);
                     // TODO: Possible stack overflow while using OnEntityVersionChanged call
                     ECSTransformHierarchy.OnEntityVersionChanged(ref world.GetState().allocator, in entity);
+                    e.SetAllocator(in allocator);
                 }
                 e.Dispose();
                 nodes.items.Dispose(ref allocator);
@@ -214,7 +216,7 @@ namespace ME.ECS {
 
             }
 
-            var e = childNodes.items.GetEnumerator(in Worlds.current.GetState().allocator);
+            var e = childNodes.items.GetEnumerator();
             while (e.MoveNext() == true) {
                 if (ECSTransformHierarchy.FindInHierarchy(e.Current, in root) == true) return true;
             }
